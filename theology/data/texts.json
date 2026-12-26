@@ -29,6 +29,23 @@
    "version": "1798318298"
   },
   {
+   "id": "bullinger_decades",
+   "author": "Heinrich Bullinger",
+   "title": "The Decades",
+   "short_title": "Decades",
+   "translator": "H. I. (1577; ed. Thomas Harding, 1849–52)",
+   "edition": "Parker Society, Cambridge, 1849–52. Text read by computer from page scans, so check wording against the printed page before quoting. Cite the page: paragraph numbers (¶) are this site's own",
+   "source_url": "https://archive.org/details/decadesofbulling01bulluoft",
+   "rights": "Public domain",
+   "page_labels": [
+    "Parker Society, vol. 1",
+    "Parker Society, vol. 2",
+    "Parker Society, vol. 3",
+    "Parker Society, vol. 4"
+   ],
+   "version": "1798319798"
+  },
+  {
    "id": "calvin_institutes",
    "author": "John Calvin",
    "title": "Institutes of the Christian Religion",
