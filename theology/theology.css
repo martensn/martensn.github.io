@@ -1,0 +1,31 @@
+/* Additions to the site's styles.css for the theology search page */
+h1.section-label { margin: 0 0 12px; }
+#form { display: flex; gap: 10px; flex-wrap: wrap; }
+#q { flex: 1 1 260px; min-width: 0; }
+#form input, #form select, main button {
+  font: inherit; font-size: 16px; color: var(--text); background: transparent;
+  border: 1px solid var(--muted-35); border-radius: 4px; padding: 8px 12px;
+}
+#form select { flex: 0 1 260px; min-width: 0; text-overflow: ellipsis; }
+#form select option { color: var(--text); background: var(--bg); }
+#q::placeholder { color: var(--muted-45); }
+main button { cursor: pointer; }
+main button:hover { border-color: var(--text); }
+main :focus-visible { outline: 2px solid var(--accent-orange); outline-offset: 2px; }
+#status { min-height: 1.5em; margin: 12px 0; }
+#results { list-style: none; margin: 0; padding: 0; }
+#results li { padding: 18px 0; border-top: 1px solid var(--muted-35); }
+.cite { font-size: 17px; font-weight: 400; }
+.where, .page { color: var(--muted-50); font-size: 14px; margin: 2px 0 8px; }
+.excerpt { margin: 0 0 10px; font-size: 16px; }
+.excerpt mark, .full mark { background: none; color: inherit; font-weight: 700; }
+main button.copy { font-size: 13px; padding: 3px 10px; color: var(--muted-50); }
+#tip { margin-top: 28px; font-size: 14px; }
+.reader-nav { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; margin-bottom: 24px; }
+.reader-nav a, .source a { text-decoration: underline; text-underline-offset: 3px; }
+.full p { margin: 0 0 1em; line-height: 1.65; font-size: 17px; }
+.full .hit { background: rgba(204, 136, 85, 0.22); }
+.source { font-size: 14px; color: var(--muted-50); margin-top: 28px; }
+.source a { color: var(--muted-50); }
+@media (max-width: 600px) { #form select { flex: 1 1 60%; } }
+@media (prefers-reduced-motion: reduce) { a:hover { animation: none; } }
