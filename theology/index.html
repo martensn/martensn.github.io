@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Unlisted: ask search engines not to index this page -->
+<meta name="robots" content="noindex, nofollow">
+<title>Theology Search</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="theology.css">
+</head>
+<body>
+<div class="header-row">
+  <a class="site-name" href="../index.html">Nicholas Martens</a>
+  <nav class="top-nav"><a href="../cv.html">vitae</a></nav>
+</div>
+<hr class="header-rule">
+
+<main>
+  <div id="search-view">
+    <h1 class="section-label">theology search</h1>
+    <form id="form" role="search">
+      <input id="q" type="search" autocomplete="off" placeholder="sanctification" aria-label="Topic or question">
+      <select id="text" aria-label="Text to search"><option value="">All texts</option></select>
+      <button type="submit">Search</button>
+    </form>
+    <p id="status" class="fields-line" role="status"></p>
+    <ol id="results"></ol>
+    <button id="more" type="button" hidden>Show more</button>
+    <p id="tip" class="fields-line">Finds passages that may bear on a topic, in the author’s own words. For modern topics, try the older idea underneath: “human reason and the image of God” rather than “AI”.</p>
+  </div>
+  <article id="reader" hidden></article>
+</main>
+<script src="rank.js"></script>
+<script type="module" src="search.js"></script>
+</body>
+</html>

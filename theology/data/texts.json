@@ -1,0 +1,25 @@
+{
+ "texts": [
+  {
+   "id": "calvin_institutes",
+   "author": "John Calvin",
+   "title": "Institutes of the Christian Religion",
+   "short_title": "Institutes",
+   "translator": "John Allen",
+   "edition": "Sixth American edition, Presbyterian Board of Publication",
+   "source_url": "https://www.gutenberg.org/ebooks/45001",
+   "rights": "Public domain in the USA (Project Gutenberg #45001 and #64392)",
+   "page_labels": [
+    "1844 ed., vol. 1",
+    ""
+   ],
+   "version": "1798315252"
+  }
+ ],
+ "model": {
+  "repo": "Xenova/bge-small-en-v1.5",
+  "revision": "ea104dacec62c0de699686887e3f920caeb4f3e3",
+  "dims": 384,
+  "query_prefix": "Represent this sentence for searching relevant passages: "
+ }
+}

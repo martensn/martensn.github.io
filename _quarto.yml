@@ -1,5 +1,7 @@
 project:
   type: website
+  resources:
+    - theology/   # search page: copied as is, so it stays out of the menu and sitemap
 
 website:
   title: "Nicholas Martens"
