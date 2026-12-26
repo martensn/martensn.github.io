@@ -104,7 +104,7 @@ function showResults(hits, texts, query, limit) {
     const passage = body.sections[h.index][3].slice(h.a, h.b);
     const href = link({ read: h.text, s: h.section, a: h.a, b: h.b, q: query, text: $("text").value });
     return el("li", {},
-      el("a", { className: "cite", href }, `${t.author}, `, el("em", { textContent: t.short_title }), ` ${h.section}`),
+      el("a", { className: "cite", href }, `${t.author}, `, el("em", { textContent: t.short_title }), `${t.sep || ""} ${h.section}`),
       whereLine([headLine(h.heads), pageLabel(t, h.file, h.page)]),
       el("p", { className: "excerpt" }, h.a > 0 ? "… " : "", marked(passage, query), h.b < body.sections[h.index][3].length ? " …" : ""),
       copyButton(citation(t, h.section, h.file, h.page)));
@@ -173,7 +173,7 @@ async function read(p) {
     ? el("a", { href: link({ read: id, s: body.sections[j][0], q: p.get("q"), text: p.get("text") }), textContent: label(body.sections[j][0]) }) : el("span");
   box.replaceChildren(
     el("nav", { className: "reader-nav" }, step(i - 1, s => `← ${s}`), el("a", { href: back, textContent: "Back to search" }), step(i + 1, s => `${s} →`)),
-    el("h1", { className: "section-label" }, `${t.author}, `, el("em", { textContent: t.short_title }), ` ${name}`),
+    el("h1", { className: "section-label" }, `${t.author}, `, el("em", { textContent: t.short_title }), `${t.sep || ""} ${name}`),
     ...(body.heads[head].some(h => h[2]) ? body.heads[head].map(h => whereLine([headName(h) + (h[2] ? `: ${h[2]}` : "")]))
       : [whereLine([body.heads[head].map(headName).join(", ")])]),
     whereLine([pageLabel(t, file, hit && hit[3])]),
