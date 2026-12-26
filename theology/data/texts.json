@@ -1,6 +1,20 @@
 {
  "texts": [
   {
+   "id": "augustine_confessions",
+   "author": "Augustine",
+   "title": "Confessions",
+   "short_title": "Confessions",
+   "translator": "Albert C. Outler",
+   "edition": "Library of Christian Classics, vol. 7 (Westminster Press, 1955)",
+   "source_url": "https://ccel.org/ccel/augustine/confessions",
+   "rights": "Marked public domain by CCEL",
+   "page_labels": [
+    ""
+   ],
+   "version": "1798316521"
+  },
+  {
    "id": "calvin_institutes",
    "author": "John Calvin",
    "title": "Institutes of the Christian Religion",

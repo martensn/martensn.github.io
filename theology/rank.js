@@ -72,6 +72,18 @@
     return out.sort((a, b) => b[1] - a[1]);
   }
 
+  // Passages containing the query word for word. Only for four or more words, so that
+  // quotations come first without disturbing ordinary topics like "image of God".
+  const plain = s => " " + (s.toLowerCase().replace(/[’']/g, "").match(/[\p{L}\p{N}]+/gu) || []).join(" ") + " ";
+  function quoted(texts, q) {
+    const want = plain(q), out = new Set();
+    if (want.trim().split(" ").length < 4) return out;
+    texts.forEach((t, ti) => t.passages.forEach((p, i) => {
+      if (plain(t.body.sections[p.s][3].slice(p.a, p.b)).includes(want)) out.add(ti + ":" + i);
+    }));
+    return out;
+  }
+
   // Combine both rankings, then keep only the best passage from each section.
   // qv may be null: while the model is still loading, keywords are used alone.
   function search(texts, query, qv, limit) {
@@ -79,6 +91,7 @@
     const add = (list, weight) => list.slice(0, 200).forEach(([k], r) => fused.set(k, (fused.get(k) || 0) + weight / (60 + r)));
     add(keyword(texts, q), 1);
     if (qv) add(meaning(texts, qv), 1);
+    for (const k of quoted(texts, q)) fused.set(k, (fused.get(k) || 0) + 1);   // 1 outranks any combined score
     const seen = new Set(), out = [];
     for (const [k, score] of [...fused].sort((a, b) => b[1] - a[1])) {
       const [ti, i] = k.split(":").map(Number), t = texts[ti], p = t.passages[i], sk = ti + ":" + p.s;
