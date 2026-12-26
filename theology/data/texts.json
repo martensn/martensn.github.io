@@ -15,6 +15,20 @@
    "version": "1798316521"
   },
   {
+   "id": "augustine_sermons",
+   "author": "Augustine",
+   "title": "Sermons on Selected Lessons of the New Testament",
+   "short_title": "Sermons",
+   "translator": "R. G. MacMullen",
+   "edition": "Nicene and Post-Nicene Fathers, series 1, vol. 6, which numbers these Sermons 1–97; the standard Benedictine numbers (51–147) are used here",
+   "source_url": "https://ccel.org/ccel/schaff/npnf106.vii.ii.html",
+   "rights": "Public domain",
+   "page_labels": [
+    ""
+   ],
+   "version": "1798318298"
+  },
+  {
    "id": "calvin_institutes",
    "author": "John Calvin",
    "title": "Institutes of the Christian Religion",
