@@ -59,6 +59,24 @@
     ""
    ],
    "version": "1798315252"
+  },
+  {
+   "id": "zwingli_works",
+   "author": "Huldrych Zwingli",
+   "title": "Selected Works",
+   "short_title": "Works",
+   "translator": "Henry Preble and others (ed. Samuel Macauley Jackson and successors)",
+   "edition": "Latin Works, 3 vols. (1912, 1922, 1929) and Selected Works (1901). Text read by computer from page scans, so check wording against the printed page before quoting. Cite the page: paragraph numbers (¶) are this site's own",
+   "source_url": "https://archive.org/details/latinworkscorres03zwin",
+   "rights": "Public domain in the USA",
+   "sep": ",",
+   "page_labels": [
+    "Latin Works, vol. 3",
+    "Latin Works, vol. 2",
+    "Latin Works, vol. 1",
+    "Selected Works, 1901"
+   ],
+   "version": "1798328964"
   }
  ],
  "model": {
