@@ -15,8 +15,8 @@ main :focus-visible { outline: 2px solid var(--accent-orange); outline-offset: 2
 #status { min-height: 1.5em; margin: 12px 0; }
 #results { list-style: none; margin: 0; padding: 0; }
 #results li { padding: 18px 0; border-top: 1px solid var(--muted-35); }
-.cite { font-size: 17px; font-weight: 400; }
-.where, .page { color: var(--muted-50); font-size: 14px; margin: 2px 0 8px; }
+.cite { display: inline-block; font-size: 17px; font-weight: 400; margin-bottom: 4px; }
+.where { color: var(--muted-50); font-size: 14px; margin: 2px 0 8px; }
 .excerpt { margin: 0 0 10px; font-size: 16px; }
 .excerpt mark, .full mark { background: none; color: inherit; font-weight: 700; }
 main button.copy { font-size: 13px; padding: 3px 10px; color: var(--muted-50); }

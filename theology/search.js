@@ -63,7 +63,12 @@ function el(tag, props = {}, ...kids) {
 const meta = id => listing.texts.find(t => t.id === id);
 const params = () => new URLSearchParams(location.hash.slice(1));
 const link = o => "#" + new URLSearchParams(Object.entries(o).filter(([, v]) => v !== "" && v != null));
+const headName = h => `${h[0][0].toUpperCase()}${h[0].slice(1)} ${h[1]}`;   // "Chapter 7"
 const headLine = heads => heads.filter(h => h[2]).slice(-1).map(h => h[2]).join("");
+const whereLine = parts => {   // nothing at all if a text has neither chapter titles nor pages
+  const s = parts.filter(Boolean).join(" · ");
+  return s ? el("p", { className: "where", textContent: s }) : "";
+};
 const pageLabel = (t, file, page) => page ? `p. ${page} (${t.page_labels[file]})` : "";
 
 function citation(t, section, file, page) {
@@ -100,7 +105,7 @@ function showResults(hits, texts, query, limit) {
     const href = link({ read: h.text, s: h.section, a: h.a, b: h.b, q: query, text: $("text").value });
     return el("li", {},
       el("a", { className: "cite", href }, `${t.author}, `, el("em", { textContent: t.short_title }), ` ${h.section}`),
-      el("p", { className: "where", textContent: [headLine(h.heads), pageLabel(t, h.file, h.page)].filter(Boolean).join(" · ") }),
+      whereLine([headLine(h.heads), pageLabel(t, h.file, h.page)]),
       el("p", { className: "excerpt" }, h.a > 0 ? "… " : "", marked(passage, query), h.b < body.sections[h.index][3].length ? " …" : ""),
       copyButton(citation(t, h.section, h.file, h.page)));
   }));
@@ -169,8 +174,9 @@ async function read(p) {
   box.replaceChildren(
     el("nav", { className: "reader-nav" }, step(i - 1, s => `← ${s}`), el("a", { href: back, textContent: "Back to search" }), step(i + 1, s => `${s} →`)),
     el("h1", { className: "section-label" }, `${t.author}, `, el("em", { textContent: t.short_title }), ` ${name}`),
-    ...body.heads[head].filter(h => h[2]).map(h => el("p", { className: "where", textContent: `${h[0][0].toUpperCase()}${h[0].slice(1)} ${h[1]}: ${h[2]}` })),
-    el("p", { className: "page", textContent: pageLabel(t, file, hit && hit[3]) }),
+    ...(body.heads[head].some(h => h[2]) ? body.heads[head].map(h => whereLine([headName(h) + (h[2] ? `: ${h[2]}` : "")]))
+      : [whereLine([body.heads[head].map(headName).join(", ")])]),
+    whereLine([pageLabel(t, file, hit && hit[3])]),
     full,
     copyButton(citation(t, name, file, hit && hit[3])),
     el("p", { className: "source" }, `Translated by ${t.translator}. ${t.edition}. ${t.rights}. `, el("a", { href: t.source_url, textContent: "Source" })));
