@@ -61,6 +61,54 @@
    "version": "1798315252"
   },
   {
+   "id": "pcusa_confessions",
+   "author": "Presbyterian Church (U.S.A.)",
+   "title": "Book of Confessions",
+   "short_title": "Book of Confessions",
+   "translator": "",
+   "edition": "2016 edition",
+   "source_url": "",
+   "rights": "Under copyright: only locations are given here",
+   "sep": "",
+   "locations_only": true,
+   "page_labels": [
+    "2016 edition"
+   ],
+   "version": "1798329786"
+  },
+  {
+   "id": "guthrie_christian_doctrine",
+   "author": "Shirley C. Guthrie",
+   "title": "Christian Doctrine",
+   "short_title": "Christian Doctrine",
+   "translator": "",
+   "edition": "Westminster John Knox Press, 2018. Pages 291–390 only",
+   "source_url": "",
+   "rights": "Under copyright: only locations are given here",
+   "sep": ",",
+   "locations_only": true,
+   "page_labels": [
+    ""
+   ],
+   "version": "1798329745"
+  },
+  {
+   "id": "mckim_calvin_bible",
+   "author": "Donald K. McKim (ed.)",
+   "title": "Calvin and the Bible",
+   "short_title": "Calvin and the Bible",
+   "translator": "",
+   "edition": "Cambridge University Press, 2006. Pages 85–184 only",
+   "source_url": "",
+   "rights": "Under copyright: only locations are given here",
+   "sep": ",",
+   "locations_only": true,
+   "page_labels": [
+    ""
+   ],
+   "version": "1798329726"
+  },
+  {
    "id": "zwingli_works",
    "author": "Huldrych Zwingli",
    "title": "Selected Works",

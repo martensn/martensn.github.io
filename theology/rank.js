@@ -89,8 +89,12 @@
   function search(texts, query, qv, limit) {
     const q = cleanQuery(query), fused = new Map();
     const add = (list, weight) => list.slice(0, 200).forEach(([k], r) => fused.set(k, (fused.get(k) || 0) + weight / (60 + r)));
-    add(keyword(texts, q), 1);
-    if (qv) add(meaning(texts, qv), 1);
+    // Books under copyright come without their words, so only meaning can find them. It then
+    // counts double, or they could never rank beside texts that score on both lists.
+    const bare = texts.map(t => !!t.body.locations_only), none = { passages: [], postings: new Map(), lengths: [] };
+    add(keyword(qv ? texts.map((t, ti) => bare[ti] ? none : t) : texts, q), 1);
+    if (qv) meaning(texts, qv).slice(0, 200).forEach(([k], r) =>
+      fused.set(k, (fused.get(k) || 0) + (bare[parseInt(k)] ? 2 : 1) / (60 + r)));
     for (const k of quoted(texts, q)) fused.set(k, (fused.get(k) || 0) + 1);   // 1 outranks any combined score
     const seen = new Set(), out = [];
     for (const [k, score] of [...fused].sort((a, b) => b[1] - a[1])) {
