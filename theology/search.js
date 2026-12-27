@@ -73,7 +73,7 @@ const pageLabel = (t, file, page) => page ? `p. ${page} (${t.page_labels[file]})
 
 function citation(t, section, file, page) {
   const p = page ? `, ${pageLabel(t, file, page)}` : "";
-  return `${t.author}, ${t.title}, trans. ${t.translator}, ${section}${p}`;
+  return `${t.author}, ${t.title}, ${t.translator ? `trans. ${t.translator}, ` : ""}${section}${p}`;
 }
 
 function copyButton(text) {
@@ -103,8 +103,14 @@ function showResults(hits, texts, query, limit) {
     const t = meta(h.text), body = texts.find(x => x.id === h.text).body;
     const passage = body.sections[h.index][3].slice(h.a, h.b);
     const href = link({ read: h.text, s: h.section, a: h.a, b: h.b, q: query, text: $("text").value });
+    const name = [`${t.author}, `, el("em", { textContent: t.short_title }), `${t.sep || ""} ${h.section}`];
+    if (t.locations_only) return el("li", {},   // under copyright: say where to look, not what it says
+      el("span", { className: "cite" }, ...name),
+      whereLine([headLine(h.heads), pageLabel(t, h.file, h.page)]),
+      el("p", { className: "where", textContent: `Location only: look it up in the book. ${t.edition}.` }),
+      copyButton(citation(t, h.section, h.file, h.page)));
     return el("li", {},
-      el("a", { className: "cite", href }, `${t.author}, `, el("em", { textContent: t.short_title }), `${t.sep || ""} ${h.section}`),
+      el("a", { className: "cite", href }, ...name),
       whereLine([headLine(h.heads), pageLabel(t, h.file, h.page)]),
       el("p", { className: "excerpt" }, h.a > 0 ? "… " : "", marked(passage, query), h.b < body.sections[h.index][3].length ? " …" : ""),
       copyButton(citation(t, h.section, h.file, h.page)));
@@ -149,6 +155,7 @@ async function read(p) {
   const back = link({ q: p.get("q"), text: p.get("text") });
   const fail = m => box.replaceChildren(el("p", { textContent: m }), el("p", {}, el("a", { href: back || "#", textContent: "Back to search" })));
   if (!t) return fail("That text isn’t in this library.");
+  if (t.locations_only) return fail("This book is under copyright, so only locations are given. Look the section up in the book.");
   box.replaceChildren(el("p", { className: "fields-line", textContent: "Loading text…" }));
   let body;
   try { ({ body } = await loadText(id)); } catch { return fail("The text didn’t load. Check your connection and reload."); }
